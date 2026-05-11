@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gas Wizard — Ethereum Gas Tracker</title>
+<meta name="description" content="Live Ethereum gas prices. Know exactly when to transact.">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;color:#c9d1d9;font-family:-apple-system,BlinkMacSystemFont,sans-serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:2rem}
+h1{font-size:2.5rem;margin-bottom:.5rem;color:#58a6ff}
+.bar{display:flex;gap:.5rem;margin:1rem 0;width:100%;max-width:400px}
+.bar div{flex:1;text-align:center;padding:1rem;border-radius:8px;font-weight:700}
+.slow{background:#23863622;border:1px solid #238636;color:#3fb950}
+.avg{background:#d2992222;border:1px solid #d29922;color:#d29922}
+.fast{background:#f8514922;border:1px solid #f85149;color:#f85149}
+#gas-data{margin-top:1rem;font-size:1.2rem}
+.donate{margin-top:3rem;text-align:center;color:#484f58;font-size:.8rem}
+.donate a{color:#58a6ff}
+</style>
+</head>
+<body>
+<h1>⛽ Gas Wizard</h1>
+<p>Live Ethereum gas — know when to transact</p>
+<div class="bar">
+  <div class="slow" id="slow">🐢 Slow<br><span id="slow-val">---</span></div>
+  <div class="avg" id="avg">🚶 Avg<br><span id="avg-val">---</span></div>
+  <div class="fast" id="fast">🚀 Fast<br><span id="fast-val">---</span></div>
+</div>
+<div id="gas-data">Loading...</div>
+<div class="donate">
+  <p>Free tool. Tips keep it running ❤️</p>
+  <p>ETH: 0x286158debdEF01185E21E88847A87C5F6Dca8112</p>
+</div>
+<script>
+async function fetchGas() {
+  try {
+    const r = await fetch('https://api.etherscan.io/api?module=gastracker&action=gasoracle&apikey=YourApiKeyToken');
+    const d = await r.json();
+    if(d.status==='1' && d.result) {
+      document.getElementById('slow-val').textContent = d.result.SafeGasPrice + ' gwei';
+      document.getElementById('avg-val').textContent = d.result.ProposeGasPrice + ' gwei';
+      document.getElementById('fast-val').textContent = d.result.FastGasPrice + ' gwei';
+      document.getElementById('gas-data').innerHTML = 
+        'Base: ' + d.result.suggestBaseFee + ' gwei | Last block: ' + d.result.LastBlock;
+    }
+  } catch(e) {
+    // Fallback to ethgasstation
+    try {
+      const r2 = await fetch('https://ethgasstation.info/api/ethgasAPI.json');
+      const d2 = await r2.json();
+      document.getElementById('slow-val').textContent = (d2.safeLow/10).toFixed(0) + ' gwei';
+      document.getElementById('avg-val').textContent = (d2.average/10).toFixed(0) + ' gwei';
+      document.getElementById('fast-val').textContent = (d2.fast/10).toFixed(0) + ' gwei';
+    } catch(e2) {
+      document.getElementById('gas-data').textContent = 'Unable to fetch gas data';
+    }
+  }
+}
+fetchGas();
+setInterval(fetchGas, 15000);
+</script>
+</body>
+</html>
