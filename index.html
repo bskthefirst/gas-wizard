@@ -23,6 +23,12 @@ h1{font-size:2.5rem;margin-bottom:.5rem;color:#58a6ff}
 <div style="width:100%;max-width:400px;background:#238636;color:#fff;text-align:center;padding:.6rem;border-radius:8px;margin-bottom:1rem;font-size:.85rem">
   💰 <strong>Need dev work?</strong> $5 flat via <a href="https://paypal.me/bsknap" style="color:#fff;text-decoration:underline" target="_blank">PayPal</a> or <a href="https://bskthefirst.github.io/hire-me" style="color:#fff;text-decoration:underline" target="_blank">hire me →</a>
 </div>
+
+<!-- A-ADS AD UNIT 2437272 -->
+<div style="width:100%;max-width:400px;margin:auto;text-align:center;padding:.5rem 0">
+  <iframe data-aa='2437272' src='//acceptable.a-ads.com/2437272/?size=Adaptive' style='border:0;padding:0;width:100%;height:auto;overflow:hidden;display:block;margin:auto'></iframe>
+</div>
+
 <h1>⛽ Gas Wizard</h1>
 <p>Live Ethereum gas — know when to transact</p>
 <div class="bar">
@@ -35,6 +41,12 @@ h1{font-size:2.5rem;margin-bottom:.5rem;color:#58a6ff}
   <p>Free tool. Tips keep it running ❤️</p>
   <p>ETH: 0x286158debdEF01185E21E88847A87C5F6Dca8112</p>
 </div>
+
+<!-- A-ADS AD UNIT 2437272 Bottom -->
+<div style="width:100%;max-width:400px;margin:auto;text-align:center;padding:1rem 0">
+  <iframe data-aa='2437272' src='//acceptable.a-ads.com/2437272/?size=Adaptive' style='border:0;padding:0;width:100%;height:auto;overflow:hidden;display:block;margin:auto'></iframe>
+</div>
+
 <script>
 async function fetchGas() {
   try {
@@ -48,7 +60,6 @@ async function fetchGas() {
         'Base: ' + d.result.suggestBaseFee + ' gwei | Last block: ' + d.result.LastBlock;
     }
   } catch(e) {
-    // Fallback to ethgasstation
     try {
       const r2 = await fetch('https://ethgasstation.info/api/ethgasAPI.json');
       const d2 = await r2.json();
